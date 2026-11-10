@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: sourya3110
+  flyway:
+    enable: false
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  application:
+    name: authentication-system
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: souryadeep05@gmail.com
+    password: osebmgapfpjaqsnc
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+app:
+  mail:
+    from: souryadeep05@gmail.com
+  frontend-url: http://localhost:3000
+  reset-token:
+    expiry-minutes: 30
+
+identityforge:
+  issuer: http://localhost:8080
+  console:
+    seed: true

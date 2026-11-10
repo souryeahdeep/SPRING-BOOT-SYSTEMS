@@ -1,7 +1,5 @@
 package com.example.authentication_system.clientmanager;
 
-package com.identityforge.client;
-
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -21,11 +19,18 @@ import java.security.SecureRandom;
 import java.time.Duration;
 import java.util.*;
 import java.util.function.Function;
+import java.security.SecureRandom;
+import java.time.Duration;
+import java.util.*;
+import java.util.function.Function;
 
 @Service
 public class ClientService {
 
-    /** Who is calling: owner id plus platform-level roles (never client business roles). */
+    /**
+     * Who is calling. id MUST be the user's immutable subject (not email/username).
+     * Roles are platform-level only (PLATFORM_ADMIN, SUPPORT_OPERATOR); ordinary users have none.
+     */
     public record Actor(String id, boolean admin, boolean support) {
         public static Actor from(Authentication a) {
             Set<String> auth = new HashSet<>();

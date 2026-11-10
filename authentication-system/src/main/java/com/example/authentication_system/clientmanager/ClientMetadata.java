@@ -1,11 +1,15 @@
 package com.example.authentication_system.clientmanager;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 import org.springframework.web.service.registry.HttpServiceGroup;
 
 import java.time.Instant;
 
 @Entity
 @Table(name = "client_metadata")
+@Getter
+@Setter
 public class ClientMetadata {
 
     @Id
@@ -16,7 +20,7 @@ public class ClientMetadata {
     private String description;
     private String logoUrl;
     @Enumerated(EnumType.STRING)
-    private HttpServiceGroup.ClientType clientType;
+    private ClientType clientType;
     @Enumerated(EnumType.STRING)
     private ClientStatus status;
     private String disabledReason;
@@ -32,7 +36,6 @@ public class ClientMetadata {
         this.name = name;
         this.description = description;
         this.logoUrl = logoUrl;
-        this.clientType = clientType;
         this.status = ClientStatus.ACTIVE;
         this.createdAt = this.updatedAt = Instant.now();
     }
@@ -52,13 +55,5 @@ public class ClientMetadata {
 
     public void touch() { this.updatedAt = Instant.now(); }
 
-    public String getClientId() { return clientId; }
-    public String getOwnerId() { return ownerId; }
-    public String getName() { return name; }
-    public String getDescription() { return description; }
-    public String getLogoUrl() { return logoUrl; }
-    public ClientType getClientType() { return clientType; }
-    public ClientStatus getStatus() { return status; }
-    public Instant getCreatedAt() { return createdAt; }
-    public Instant getUpdatedAt() { return updatedAt; }
+
 }

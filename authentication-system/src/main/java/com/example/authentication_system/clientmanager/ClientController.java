@@ -14,8 +14,10 @@ import java.util.Map;
 @RequestMapping("/api/v1/clients")
 public class ClientController {
 
-    private static final String WRITE = "hasAnyRole('APPLICATION_OWNER','PLATFORM_ADMIN')";
-    private static final String READ = "hasAnyRole('APPLICATION_OWNER','PLATFORM_ADMIN','SUPPORT_OPERATOR')";
+    // Any signed-in user may register and manage THEIR OWN applications.
+    // Cross-owner access (PLATFORM_ADMIN write, SUPPORT_OPERATOR read) is enforced in ClientService.
+    private static final String WRITE = "isAuthenticated()";
+    private static final String READ = "isAuthenticated()";
 
     private final ClientService service;
 

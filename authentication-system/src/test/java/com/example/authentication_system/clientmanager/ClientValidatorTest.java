@@ -1,5 +1,4 @@
-package com.identityforge.client;
-
+package com.example.authentication_system.clientmanager;
 import org.junit.jupiter.api.Test;
 import java.util.Set;
 

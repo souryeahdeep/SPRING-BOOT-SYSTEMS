@@ -1,4 +1,4 @@
-package com.identityforge.client;
+package com.example.authentication_system.clientmanager;
 
 import java.util.Map;
 

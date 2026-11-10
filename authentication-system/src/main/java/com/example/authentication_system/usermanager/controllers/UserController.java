@@ -1,39 +1,44 @@
 package com.example.authentication_system.usermanager.controllers;
 
-import com.example.authentication_system.usermanager.AccountLockedException;
 import com.example.authentication_system.usermanager.dtos.UserDTO;
-import com.example.authentication_system.usermanager.dtos.UserLogin;
+import com.example.authentication_system.usermanager.dtos.UserDtos;
 import com.example.authentication_system.usermanager.services.UserService;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
+
 @RestController
-@RequestMapping("/api/user")
 public class UserController {
-    @Autowired
-    private UserService userService;
 
-    @PostMapping("/register")
-    public ResponseEntity<String> register(@RequestBody UserDTO userDTO) {
-        return ResponseEntity.ok(userService.register(userDTO));
+    private final UserService service;
+
+    public UserController(UserService service) { this.service = service; }
+
+    /** Public. */
+    @PostMapping("/api/auth/register")
+    public ResponseEntity<UserDtos.Registered> register(@Valid @RequestBody UserDTO dto) {
+        UUID subject = service.register(dto);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(new UserDtos.Registered(subject, "Account created."));
     }
 
-
-    @ExceptionHandler(AccountLockedException.class)
-    public ResponseEntity<String> handleLocked(AccountLockedException ex) {
-        return ResponseEntity.status(HttpStatus.LOCKED).body(ex.getMessage()); // 423
-    }
-    @PostMapping("/active")
-    public ResponseEntity<Boolean> active(@RequestBody UserLogin userLogin) {
-        return ResponseEntity.ok(userService.active(userLogin));
-    }
-    @PostMapping("/deactive")
-    public ResponseEntity<Boolean> deactive(@RequestBody UserLogin userLogin) {
-        return ResponseEntity.ok(userService.deactive(userLogin));
+    /** Requires a bearer token with the management scope; auth.getName() is the JWT `sub` = user subject. */
+    @GetMapping("/api/v1/me")
+    public UserDtos.Me me(Authentication auth) {
+        return service.me(UUID.fromString(auth.getName()));
     }
 
-
-
+    @PostMapping("/api/v1/me/deactivate")
+    public ResponseEntity<Void> deactivate(@Valid @RequestBody UserDtos.PasswordConfirmation body,
+                                           Authentication auth) {
+        service.deactivateSelf(UUID.fromString(auth.getName()), body.password());
+        return ResponseEntity.noContent().build();
+    }
 }

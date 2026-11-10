@@ -1,7 +1,5 @@
 package com.example.authentication_system.clientmanager;
 
-package com.identityforge.client;
-
 import org.springframework.context.annotation.*;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
