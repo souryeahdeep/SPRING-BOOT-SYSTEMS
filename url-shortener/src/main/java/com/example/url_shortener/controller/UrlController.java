@@ -15,8 +15,11 @@ import java.util.Optional;
 
 @RestController
 public class UrlController {
-    public record ShortenRequest(@NotBlank String url) {}
-    public record ShortenResponse(String code, String shortUrl, String originalUrl) {}
+    public record ShortenRequest(@NotBlank String url) {
+    }
+
+    public record ShortenResponse(String code, String shortUrl, String originalUrl) {
+    }
 
     private final UrlService urlService;
     private final String baseUrl;
@@ -32,9 +35,16 @@ public class UrlController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new ShortenResponse(code, baseUrl + "/" + code, req.url().trim()));
     }
+
     @GetMapping("/api/{code}")
     public ResponseEntity<String> getUrl(@PathVariable String code) {
         Optional<String> url = urlService.resolve(code);
+        return ResponseEntity.of(url);
+    }
+
+    @GetMapping("/api/{code}/click-count")
+    public ResponseEntity<String> getClickCount(@PathVariable String code) {
+        Optional<String> url = urlService.getClickCount(code);
         return ResponseEntity.of(url);
     }
 }

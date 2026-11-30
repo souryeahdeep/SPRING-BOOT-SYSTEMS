@@ -81,7 +81,6 @@ public class UrlService {
             recordClick(code);
             return Optional.of(cached);
         }
-
         if (Boolean.TRUE.equals(redis.hasKey(MISS_PREFIX + code))) {
             return Optional.empty();        // known-bad code, skip the database
         }
@@ -139,5 +138,10 @@ public class UrlService {
         } catch (Exception e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    public Optional<String> getClickCount(String code) {
+        String clicks = redis.opsForValue().get(CLICKS_PREFIX + code);
+        return Optional.ofNullable(clicks);
     }
 }
