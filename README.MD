@@ -1,8 +1,8 @@
 # Systems based on Spring.
 
 ## LEVEL 1 — Beginner: Understanding Backend Fundamentals
-1. Build a REST API that allows users to track their income and expenses. TICK
-2. Users can generate short URLs and track how many people visit them.
+1. Build a REST API that allows users to track their income and expenses. DONE
+2. Users can generate short URLs and track how many people visit them. DONE
 
 
 ## LEVEL 2 — Intermediate: Authentication and Business Logic
