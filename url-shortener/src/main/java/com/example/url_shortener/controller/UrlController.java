@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.URI;
 import java.util.Optional;
 
 @RestController
@@ -36,10 +37,12 @@ public class UrlController {
                 .body(new ShortenResponse(code, baseUrl + "/" + code, req.url().trim()));
     }
 
-    @GetMapping("/api/{code}")
-    public ResponseEntity<String> getUrl(@PathVariable String code) {
-        Optional<String> url = urlService.resolve(code);
-        return ResponseEntity.of(url);
+    @GetMapping("/api/{code:[0-9a-zA-Z]{1,12}}")
+    public ResponseEntity<Void> getUrl(@PathVariable String code) {
+        return urlService.resolve(code)
+                .map(url->ResponseEntity.status(HttpStatus.FOUND)
+                        .location(URI.create(url))
+                        .<Void>build()).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @GetMapping("/api/{code}/click-count")
