@@ -1,3 +1,20 @@
 spring:
   application:
     name: authentication-system
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+app:
+  mail:
+    from: ${MAIL_USERNAME}
+  frontend-url: http://localhost:3000
+  reset-token:
+    expiry-minutes: 30

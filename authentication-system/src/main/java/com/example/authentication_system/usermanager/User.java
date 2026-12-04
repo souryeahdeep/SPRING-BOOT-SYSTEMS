@@ -1,19 +1,33 @@
 package com.example.authentication_system.usermanager;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.LocalDateTime;
 
 @Entity
+@Getter
+@Setter
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(nullable = false)
     private Long id;
 
-    public Long getId() {
-        return id;
+    @Column(nullable = false)
+    private String username;
+    @Column(nullable = false)
+    private String password;
+    @Email
+    @Column(nullable = false)
+    private String email;
+    @Column(nullable = false)
+    private LocalDateTime createdAt;
+
+    public void setCreatedAt() {
+        this.createdAt = LocalDateTime.now();
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
 }
