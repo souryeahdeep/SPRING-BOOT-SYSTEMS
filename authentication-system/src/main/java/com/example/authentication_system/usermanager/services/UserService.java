@@ -1,11 +1,13 @@
-package com.example.authentication_system.usermanager;
+package com.example.authentication_system.usermanager.services;
 
-import org.jspecify.annotations.Nullable;
+import com.example.authentication_system.usermanager.models.User;
+import com.example.authentication_system.usermanager.dtos.UserDTO;
+import com.example.authentication_system.usermanager.dtos.UserLogin;
+import com.example.authentication_system.usermanager.repo.UserRepo;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Service

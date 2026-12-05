@@ -1,4 +1,4 @@
-package com.example.authentication_system.usermanager;
+package com.example.authentication_system.usermanager.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

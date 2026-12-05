@@ -1,4 +1,4 @@
-package com.example.authentication_system.usermanager;
+package com.example.authentication_system.usermanager.services;
 
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;

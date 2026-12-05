@@ -1,4 +1,4 @@
-package com.example.authentication_system.usermanager;
+package com.example.authentication_system.usermanager.dtos;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

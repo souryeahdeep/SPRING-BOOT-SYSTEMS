@@ -1,5 +1,8 @@
-package com.example.authentication_system.usermanager;
+package com.example.authentication_system.usermanager.controllers;
 
+import com.example.authentication_system.usermanager.dtos.ForgotPasswordRequest;
+import com.example.authentication_system.usermanager.services.PasswordResetService;
+import com.example.authentication_system.usermanager.dtos.ResetPasswordRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

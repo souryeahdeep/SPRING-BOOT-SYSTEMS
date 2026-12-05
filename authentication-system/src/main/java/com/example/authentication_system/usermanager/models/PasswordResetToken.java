@@ -1,4 +1,4 @@
-package com.example.authentication_system.usermanager;
+package com.example.authentication_system.usermanager.models;
 
 import jakarta.persistence.*;
 import lombok.Getter;

@@ -1,5 +1,9 @@
-package com.example.authentication_system.usermanager;
+package com.example.authentication_system.usermanager.services;
 
+import com.example.authentication_system.usermanager.models.PasswordResetToken;
+import com.example.authentication_system.usermanager.repo.PasswordResetTokenRepository;
+import com.example.authentication_system.usermanager.models.User;
+import com.example.authentication_system.usermanager.repo.UserRepo;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -39,7 +43,7 @@ public class PasswordResetService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    /** Always returns normally, whether or not the email exists. */
+    /** Always returns normally, whether the email exists. */
     @Transactional
     public void requestReset(String email) {
         userRepository.findByEmail(email.trim().toLowerCase()).ifPresent(user -> {

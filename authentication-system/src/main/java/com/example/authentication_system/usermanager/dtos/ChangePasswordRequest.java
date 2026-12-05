@@ -1,4 +1,4 @@
-package com.example.authentication_system.usermanager;
+package com.example.authentication_system.usermanager.dtos;
 
 public record ChangePasswordRequest(
         String email,

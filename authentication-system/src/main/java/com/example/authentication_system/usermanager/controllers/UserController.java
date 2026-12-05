@@ -1,11 +1,11 @@
-package com.example.authentication_system.usermanager;
+package com.example.authentication_system.usermanager.controllers;
 
+import com.example.authentication_system.usermanager.dtos.UserDTO;
+import com.example.authentication_system.usermanager.dtos.UserLogin;
+import com.example.authentication_system.usermanager.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/user")
@@ -21,13 +21,6 @@ public class UserController {
     public ResponseEntity<Boolean> login(@RequestBody UserLogin userLogin) {
         return ResponseEntity.ok(userService.login(userLogin));
     }
-    @PostMapping("/change-password")
-    public ResponseEntity<Boolean> update(@RequestBody ChangePasswordRequest changePasswordRequest) {
-        return ResponseEntity.ok(userService.changePassword(changePasswordRequest));
-    }
-    @PostMapping("/forgot-password")
-    public ResponseEntity<Boolean> update(@RequestBody ForgotPasswordRequest forgotPasswordRequest) {
-        return ResponseEntity.ok(userService.forgetPassword(forgotPasswordRequest));
-    }
+
 
 }
