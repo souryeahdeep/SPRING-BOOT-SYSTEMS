@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
 @Entity
 @Getter
 @Setter
+@Table(name = "users")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -26,8 +27,6 @@ public class User {
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
-    public void setCreatedAt() {
-        this.createdAt = LocalDateTime.now();
-    }
+
 
 }

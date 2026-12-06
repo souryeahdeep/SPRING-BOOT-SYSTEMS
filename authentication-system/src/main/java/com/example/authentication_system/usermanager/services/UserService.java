@@ -8,6 +8,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Service
@@ -28,7 +29,7 @@ public class UserService {
         user.setEmail(userDTO.email());
         user.setPassword(passwordEncoder.encode(userDTO.password()));
         user.setUsername(userDTO.username());
-        user.setCreatedAt();
+        user.setCreatedAt(LocalDateTime.now());
         try {
             userRepo.save(user);
         } catch (Exception e) {

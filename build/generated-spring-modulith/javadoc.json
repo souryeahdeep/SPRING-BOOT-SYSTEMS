@@ -1,1 +1,1 @@
-[]
+[{"name":"com.example.authentication_system.usermanager.services.PasswordResetService","methods":[{"name":"requestReset","signature":"requestReset(java.lang.String)","comment":"Always returns normally, whether the email exists."}]}]
