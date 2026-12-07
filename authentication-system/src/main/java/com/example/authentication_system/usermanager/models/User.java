@@ -37,7 +37,11 @@ public class User {
 
     // Set when deactivated, cleared when reactivated
     private LocalDateTime deactivatedAt;
+    @Column(nullable = false)
+    private int failedLoginAttempts = 0;
 
+    // null = not locked
+    private LocalDateTime lockedUntil;
     @PrePersist
     protected void onCreate() {
         this.createdAt = LocalDateTime.now();
