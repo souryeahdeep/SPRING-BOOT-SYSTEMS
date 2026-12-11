@@ -21,6 +21,15 @@ public class UserController {
     public ResponseEntity<Boolean> login(@RequestBody UserLogin userLogin) {
         return ResponseEntity.ok(userService.login(userLogin));
     }
+    @PostMapping("/active")
+    public ResponseEntity<Boolean> active(@RequestBody UserLogin userLogin) {
+        return ResponseEntity.ok(userService.active(userLogin));
+    }
+    @PostMapping("/deactive")
+    public ResponseEntity<Boolean> deactive(@RequestBody UserLogin userLogin) {
+        return ResponseEntity.ok(userService.deactive(userLogin));
+    }
+
 
 
 }

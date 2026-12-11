@@ -4,9 +4,13 @@ import com.example.authentication_system.usermanager.models.User;
 import com.example.authentication_system.usermanager.dtos.UserDTO;
 import com.example.authentication_system.usermanager.dtos.UserLogin;
 import com.example.authentication_system.usermanager.repo.UserRepo;
+import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.Nullable;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
@@ -15,12 +19,10 @@ import java.util.Optional;
 public class UserService {
     private final UserRepo userRepo;
     private final PasswordEncoder passwordEncoder;
-    private final EmailService emailService;
 
-    public UserService(UserRepo userRepo, PasswordEncoder passwordEncoder, EmailService emailService) {
+    public UserService(UserRepo userRepo, PasswordEncoder passwordEncoder) {
         this.userRepo = userRepo;
         this.passwordEncoder = passwordEncoder;
-        this.emailService = emailService;
     }
 
     public String register(UserDTO userDTO) {
@@ -43,6 +45,40 @@ public class UserService {
         Optional<User> user = userRepo.findByEmail(userLogin.email());
         return user.filter(value -> passwordEncoder.matches(userLogin.password(), value.getPassword())).isPresent();
     }
+    @Transactional
+    public boolean active(UserLogin userLogin) {
+        User user = authenticate(userLogin);
 
+        if (user.isActive()) {
+            return false; // already active, nothing to do
+        }
+        user.setActive(true);
+        user.setDeactivatedAt(null);
+        userRepo.save(user);
+        return true;
+    }
 
+    @Transactional
+    public boolean deactive(UserLogin userLogin) {
+        User user = authenticate(userLogin);
+
+        if (!user.isActive()) {
+            return false; // already deactivated
+        }
+        user.setActive(false);
+        user.setDeactivatedAt(LocalDateTime.now());
+        userRepo.save(user);
+        return true;
+    }
+    private User authenticate(UserLogin userLogin) {
+        User user = userRepo.findByEmail(userLogin.email())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED, "Invalid username or password"));
+
+        if (!passwordEncoder.matches(userLogin.password(), user.getPassword())) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED, "Invalid username or password");
+        }
+        return user;
+    }
 }

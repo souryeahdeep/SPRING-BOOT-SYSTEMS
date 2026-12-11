@@ -12,21 +12,35 @@ import java.time.LocalDateTime;
 @Setter
 @Table(name = "users")
 public class User {
+
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(nullable = false)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String username;
+
     @Column(nullable = false)
     private String password;
+
     @Email
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String email;
+
+    // New accounts are active automatically
     @Column(nullable = false)
+    private boolean active = true;
+
+    @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
+    // Set when deactivated, cleared when reactivated
+    private LocalDateTime deactivatedAt;
 
-
+    @PrePersist
+    protected void onCreate() {
+        this.createdAt = LocalDateTime.now();
+        this.active = true;
+    }
 }
