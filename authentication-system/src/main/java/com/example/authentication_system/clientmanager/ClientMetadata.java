@@ -1,10 +1,14 @@
 package com.example.authentication_system.clientmanager;
-import jakarta.persistence.*;
+import java.time.Instant;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
-import org.springframework.web.service.registry.HttpServiceGroup;
-
-import java.time.Instant;
 
 @Entity
 @Table(name = "client_metadata")

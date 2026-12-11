@@ -1,5 +1,16 @@
 package com.example.authentication_system.clientmanager;
 
+import java.security.SecureRandom;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Base64;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.Function;
+
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -14,15 +25,6 @@ import org.springframework.security.oauth2.server.authorization.settings.TokenSe
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
-
-import java.security.SecureRandom;
-import java.time.Duration;
-import java.util.*;
-import java.util.function.Function;
-import java.security.SecureRandom;
-import java.time.Duration;
-import java.util.*;
-import java.util.function.Function;
 
 @Service
 public class ClientService {
