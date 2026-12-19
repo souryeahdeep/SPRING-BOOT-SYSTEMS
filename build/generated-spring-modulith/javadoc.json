@@ -1,1 +1,1 @@
-[{"name":"com.example.authentication_system.usermanager.controllers.UserController","methods":[{"name":"register","signature":"register(com.example.authentication_system.usermanager.dtos.UserDTO)","comment":"Public."},{"name":"me","signature":"me(org.springframework.security.core.Authentication)","comment":"Requires a bearer token with the management scope; auth.getName() is the JWT `sub` = user subject."}]}]
+[]
